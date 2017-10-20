@@ -7,7 +7,7 @@ Configuration should be initialized on application start. See [[Installing and C
  be changed later see (Config change).
 
 Instance of MjolnirConfiguration class should be treated as a singleton and ideally be provided by Dependency Injection mechanism.
-Mjolnir will use new configuration values when those changes in the instance. See more in [Config change](## Updating configuration).
+Mjolnir will use new configuration values when those changes in the instance. See more in [Config change](https://github.com/damtur/find_path/wiki#updating-configuration).
 
 ### Configuring Timeouts
 
@@ -208,7 +208,6 @@ Example MjolnirConfiguration json file:
 
 
 ## Updating configuration
-
 MjolnirConfig supports dynamic configurations changes. In order to notify Mjolnir library that config has changed you should call `NotifyAfterConfigUpdate()` function on `MjolnirConfiguration`.
 
 ### Multi-threading
