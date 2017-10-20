@@ -4,10 +4,10 @@ From version 3.0.0 Mjolnir supports strongly typed configuration. See [MjolnirCo
 For previous version of the documentation see: [[Configuration Keys Version 2]]
 
 Configuration should be initialized on application start. See [[Installing and Configuring]]. Configuration setting can 
- be changed later see (Config change).
+ be changed later see [Updating configuration](https://github.com/hudl/Mjolnir/wiki/Configuration-Keys#updating-configuration).
 
 Instance of MjolnirConfiguration class should be treated as a singleton and ideally be provided by Dependency Injection mechanism.
-Mjolnir will use new configuration values when those changes in the instance. See more in [Config change](https://github.com/damtur/find_path/wiki#updating-configuration).
+
 
 ### Configuring Timeouts
 
@@ -151,7 +151,7 @@ Mjolnir will use new configuration values when those changes in the instance. Se
 You can see an example of json file based config implementation in tests project [ExampleJsonConfigProvider](https://github.com/hudl/Mjolnir/blob/master/tests/unit/Hudl.Mjolnir.Tests/Configuration/Helpers/ExampleJsonConfigProvider.cs). This implementation uses `Microsoft.Extensions.Configuration` to bind json config into `MjolnirConfiguration` class.
 
 Example MjolnirConfiguration json file:
-```
+```json
 {
     "MjolnirConfiguration": {
         "IsEnabled": true,
@@ -208,7 +208,12 @@ Example MjolnirConfiguration json file:
 
 
 ## Updating configuration
-MjolnirConfig supports dynamic configurations changes. In order to notify Mjolnir library that config has changed you should call `NotifyAfterConfigUpdate()` function on `MjolnirConfiguration`.
+Mjolnir configuration supports dynamic changes. In order to notify Mjolnir library that configuration has changed you 
+should call `NotifyAfterConfigUpdate()` function on `MjolnirConfiguration`.
+
+Internally Mjolnir will reloead all timers which are affected by the changes to config. Not changing the config and
+calling `NotifyAfterConfigUpdate()` will not do anything.
 
 ### Multi-threading
-Note that you should not manipulate configuration dictionaries (e.g. `MjolnirConfiguration.BreakerConfigurations`) in multiple threads as those are not thread-safe. Instead just replace the whole dictionary. See [ExampleJsonConfigProvider](https://github.com/hudl/Mjolnir/blob/master/tests/unit/Hudl.Mjolnir.Tests/Configuration/Helpers/ExampleJsonConfigProvider.cs) for example of config reloading implementation.
+Note that you should not manipulate configuration dictionaries (e.g. `MjolnirConfiguration.BreakerConfigurations`) in 
+multiple threads as those are not thread-safe. Instead just replace the whole dictionary. See [ExampleJsonConfigProvider](https://github.com/hudl/Mjolnir/blob/master/tests/unit/Hudl.Mjolnir.Tests/Configuration/Helpers/ExampleJsonConfigProvider.cs) for example of config reloading implementation.
